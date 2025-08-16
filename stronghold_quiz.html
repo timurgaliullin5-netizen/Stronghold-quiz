@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stronghold Crusader AI Lord Quiz</title>
+<style>
+  body { font-family: Arial, sans-serif; background: #f0e6d2; color: #333; margin: 0; padding: 0; }
+  .container { max-width: 700px; margin: 50px auto; padding: 20px; background: #fff0e6; border-radius: 10px; box-shadow: 0 4px 8px rgba(0,0,0,0.2); }
+  h1 { text-align: center; }
+  .question { margin: 20px 0; }
+  .answers button { display: block; width: 100%; margin: 8px 0; padding: 10px; border: none; border-radius: 5px; background: #ffb84d; color: #fff; font-size: 16px; cursor: pointer; }
+  .answers button:hover { background: #ffa31a; }
+  .result { text-align: center; margin-top: 30px; font-size: 20px; font-weight: bold; }
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>Which Stronghold Crusader AI Lord Are You?</h1>
+  <div id="quiz"></div>
+  <div class="result" id="result"></div>
+</div>
+
+<script>
+const questions = [
+  {
+    q: "When you meet someone new, how do you usually come across?",
+    a: ["Warm, polite, and generous", "Proud, confident, and commanding", "Careful, cautious, and a bit guarded", "Blunt, rough, maybe intimidating", "Humble, but with quiet determination"]
+  },
+  {
+    q: "How do you handle criticism?",
+    a: ["I reflect on it and try to improve", "I defend myself — I know my worth", "I take it personally and brood over it", "I shrug it off — who cares what they think?", "I act like it doesn’t bother me, but deep down it stings"]
+  },
+  {
+    q: "What motivates you most in life?",
+    a: ["Justice, honor, and doing the right thing", "Glory, pride, and legacy", "Safety, security, and keeping control", "Wealth, food, and physical comfort", "Power, domination, and respect"]
+  },
+  {
+    q: "Imagine someone betrays you. How do you respond?",
+    a: ["Forgive, but never forget", "Confront them head-on", "Plot quietly to even the score", "Intimidate them until they regret it", "Crush them utterly, so no one dares again"]
+  },
+  {
+    q: "Which of these best describes your leadership style?",
+    a: ["Leading by example, inspiring others", "Commanding with authority and discipline", "Calculating, careful, and strategic", "Brash, straightforward, and sometimes crude", "Ruthless — results matter more than feelings"]
+  },
+  {
+    q: "What role do friends play in your life?",
+    a: ["Vital — I cherish loyalty and camaraderie", "Useful — allies strengthen my power", "Few — I keep my circle small and careful", "Drinking buddies, partners in indulgence", "Distracting — trust is a weakness"]
+  },
+  {
+    q: "Which insult would sting you the most?",
+    a: ["“You’re a coward.”", "“You’re irrelevant.”", "“You’re weak.”", "“You’re crude.”", "“You’re hated.”"]
+  },
+  {
+    q: "How do you like to celebrate victories (big or small)?",
+    a: ["With generosity — share the win with others", "With ceremony and recognition", "With quiet satisfaction", "With food, drink, and laughter", "With further conquest — no time to rest"]
+  },
+  {
+    q: "Which setting feels most like home to you?",
+    a: ["A bustling city full of culture", "A mighty castle, banners flying", "A guarded estate, calm and secure", "A noisy feast hall, fire roaring", "A dark fortress, looming and feared"]
+  },
+  {
+    q: "If history remembered you in one word, what would you want it to be?",
+    a: ["Just", "Noble", "Shrewd", "Bold", "Fearsome"]
+  }
+];
+
+const mapping = ["Richard the Lionheart", "Saladin", "The Rat", "The Pig", "The Snake", "The Snake", "The Wolf", "The Pig", "Saladin", "The Snake"];
+
+let currentQuestion = 0;
+let scores = [0,0,0,0,0]; // corresponds to choices a-e
+
+function showQuestion() {
+  const quizDiv = document.getElementById("quiz");
+  quizDiv.innerHTML = `<div class="question"><strong>Q${currentQuestion+1}:</strong> ${questions[currentQuestion].q}</div>`;
+  const answersDiv = document.createElement("div");
+  answersDiv.className = "answers";
+  questions[currentQuestion].a.forEach((answer, index) => {
+    const btn = document.createElement("button");
+    btn.innerText = answer;
+    btn.onclick = () => selectAnswer(index);
+    answersDiv.appendChild(btn);
+  });
+  quizDiv.appendChild(answersDiv);
+}
+
+function selectAnswer(index) {
+  scores[index]++;
+  currentQuestion++;
+  if(currentQuestion < questions.length) {
+    showQuestion();
+  } else {
+    showResult();
+  }
+}
+
+function showResult() {
+  const quizDiv = document.getElementById("quiz");
+  quizDiv.style.display = "none";
+  const maxIndex = scores.indexOf(Math.max(...scores));
+  document.getElementById("result").innerText = `You are: ${mapping[maxIndex]}!`;
+}
+
+showQuestion();
+</script>
+</body>
+</html>
